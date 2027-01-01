@@ -14,7 +14,7 @@ jobs:
           java-version-file: .java-version
       - run: mvn -B verify --no-transfer-progress
 
-      - uses: codecov/codecov-action@v3
+      - uses: codecov/codecov-action@v7
         with:
           file: ./**/target/site/jacoco/jacoco.xml
           name: codecov

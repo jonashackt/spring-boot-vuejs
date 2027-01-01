@@ -12,18 +12,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version-file: .java-version
-      - run: mvn -B install --no-transfer-progress
-
-  coverage:
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          java-version-file: .java-version
       - run: mvn -B verify --no-transfer-progress
 
       - uses: codecov/codecov-action@v3

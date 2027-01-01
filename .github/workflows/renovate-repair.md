@@ -33,7 +33,7 @@ imports:
     with:
       stack: maven,npm
       migrations: majors
-      build_cmd: mvn -B install --no-transfer-progress && mvn -B verify --no-transfer-progress
+      build_cmd: mvn -B verify --no-transfer-progress
       app_description: a Spring Boot Maven multi-module application with a Vue.js frontend built by frontend-maven-plugin
       protected_excludes: ["/pom.xml", "/frontend/pom.xml", "/backend/pom.xml", "/frontend/package.json", "/frontend/package-lock.json"]
 ---

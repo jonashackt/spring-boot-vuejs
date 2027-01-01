@@ -19,8 +19,10 @@ describe('User.vue', () => {
     const wrapper = shallowMount(User);
 
     const inputs = wrapper.findAll('input');
-    const firstName = inputs.at(0)!;
-    const lastName = inputs.at(1)!;
+    // no Array.prototype.at here: the frontend-maven-plugin builds with Node 15,
+    // which has no .at(), and the wrapper type does not narrow the index access
+    const firstName = inputs[0]!;
+    const lastName = inputs[1]!;
     await firstName.setValue('Norbert');
     await lastName.setValue('Siegmund');
     await wrapper.find('button').trigger('click');

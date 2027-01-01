@@ -1,0 +1,14 @@
+{
+  "entries": {
+    "github/gh-aw-actions/setup@v1.4.8": {
+      "repo": "github/gh-aw-actions/setup",
+      "version": "v1.4.8",
+      "sha": "77d9990c6365a3aec005be071518ac236abafce5"
+    },
+    "jonashackt/renovate-repair/skills/dependency-upgrade-repair@v0.3": {
+      "repo": "jonashackt/renovate-repair/skills/dependency-upgrade-repair",
+      "version": "v0.3",
+      "sha": "81131a15208e35a6dc0472a46e27bac163308b9d"
+    }
+  }
+}

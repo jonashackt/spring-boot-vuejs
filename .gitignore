@@ -47,3 +47,6 @@ security/target/
 selenium-debug.log
 
 !.mvn/wrapper/maven-wrapper.jar
+
+# gh-aw audit and logs download output
+**/.github/aw/logs/

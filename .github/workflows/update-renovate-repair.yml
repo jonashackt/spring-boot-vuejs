@@ -3,7 +3,9 @@ name: update-renovate-repair
 # Keeps the generated renovate-repair files in step with the release line, in two modes:
 #
 # 1. Weekly (and by hand): resolves the reference (@vX.Y) to the newest commit of that line again,
-#    refreshes the gh-aw pins and opens a pull request if something changed.
+#    refreshes the gh-aw pins, opens a pull request if something changed and merges it itself once
+#    ci is green (it waits for the checks, it does not rely on the auto-merge setting of the repository,
+#    which would merge at once in a repository without required checks). A red ci leaves the pull request open.
 # 2. On a Renovate pull request that moves the reference to a new line (preset
 #    github>jonashackt/renovate-repair//renovate/consumer): recompiles the lock file and pushes that
 #    commit to the Renovate branch, as renovate-repair[bot]. Renovate ignores that author
@@ -31,6 +33,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     # A pull request only counts when Renovate opened it from a branch of this repository: the job mints
     # a token that may write workflows.
     if: >-
@@ -53,6 +56,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
+          permission-checks: read
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,5 +121,14 @@ jobs:
             --title "Update gh-aw pins and the renovate-repair import" \
             --body "$body" \
             || gh pr edit "$branch" --body "$body"
+          # Wait until the checks of the pull request exist (the push started them), then until they are done.
+          # gh exits non-zero when a check fails: the step fails, the pull request stays open for a person.
+          for i in $(seq 1 30); do
+            n=$(gh pr checks "$branch" --json name --jq length 2>/dev/null || echo 0)
+            [ "${n:-0}" -gt 0 ] && break
+            sleep 10
+          done
+          gh pr checks "$branch" --watch --interval 15
+          gh pr merge "$branch" --squash --delete-branch
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

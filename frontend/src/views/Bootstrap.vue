@@ -23,11 +23,12 @@
 
         <button class="btn btn-warning" data-bs-toggle="collapse" data-bs-target="#collapseInnerHeaders">HTTP Headers</button>
         <div class="collapse" id="collapseInnerHeaders">
-          <p v-if="headers && headers.length">
-          <li v-for="header of headers">
-            <div class="card card-body">Header: {{ header.valueOf() }}</div>
+          <p v-if="headers && Object.keys(headers).length">
+          <li v-for="(value, header) of headers" :key="header">
+            <div class="card card-body">Header: {{ header }}: {{ value }}</div>
           </li>
           </p>
+          <p v-else>No headers yet. Did you call the Service?</p>
         </div>
 
         <button class="btn btn-danger" data-bs-toggle="collapse" data-bs-target="#collapseInnerResponseConfig">Full Request configuration</button>
@@ -42,7 +43,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import api from '../api/backend-api'
-import {AxiosError, AxiosRequestConfig} from "axios";
+import {AxiosError, AxiosResponseHeaders} from "axios";
 
 interface State {
   msg: string;
@@ -51,7 +52,7 @@ interface State {
   responseConfig: any;
   httpStatusCode: number;
   httpStatusText: string;
-  headers: string[];
+  headers: AxiosResponseHeaders;
   errors: AxiosError[]
 }
 
@@ -66,7 +67,7 @@ export default defineComponent({
       responseConfig: '',
       httpStatusCode: 0,
       httpStatusText: '',
-      headers: ['Noting here atm. Did you call the Service?'],
+      headers: {},
       errors: []
     }
   },
